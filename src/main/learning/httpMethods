@@ -1,0 +1,28 @@
+| HTTP Method | Purpose (One Line)                                                               |
+| ----------- | -------------------------------------------------------------------------------- |
+| **GET**     | Retrieves data from the server without modifying it.                             |
+| **POST**    | Creates a new resource on the server.                                            |
+| **PUT**     | Replaces an existing resource with new data.                                     |
+| **PATCH**   | Updates only specific fields of an existing resource.                            |
+| **DELETE**  | Removes a resource from the server.                                              |
+| **HEAD**    | Retrieves only the response headers without the response body.                   |
+| **OPTIONS** | Returns the HTTP methods and communication options supported by an endpoint.     |
+| **TRACE**   | Echoes the received request for diagnostic and debugging purposes (rarely used). |
+| **CONNECT** | Establishes a tunnel to the server, typically used by HTTPS through a proxy.     |
+
+
+**Can PUT create a resource?**
+
+Yes. According to the HTTP specification, PUT can create a resource if the target URI doesn't exist, provided the server supports that behavior.
+
+**Then why use POST?**
+
+Because POST is intended for creating new resources when the server assigns the identifier, whereas PUT is intended to create or replace a resource at a client-specified URI. Additionally, PUT is idempotent, while POST is not, making them suitable for different use cases.
+
+Idempotent means repeating the same request multiple times produces the same final state as executing it once.
+
+**Examples**
+GET ✅ Read the same resource 100 times → Same result.
+PUT ✅ Update the same resource with the same data 100 times → Same final state.
+DELETE ✅ Delete the same resource 100 times → Resource remains deleted.
+POST ❌ Create a user 100 times → 100 new users are created (different result each time).
